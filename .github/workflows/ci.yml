@@ -138,7 +138,7 @@ jobs:
           arch: x86_64
           disable-animations: true
           working-directory: android
-          script: ./gradlew :app:connectedDebugAndroidTest
+          script: ../scripts/device-tests.sh
       - name: Show failures
         if: failure()
         run: find android/app/build/outputs/androidTest-results -name '*.xml' -exec cat {} +

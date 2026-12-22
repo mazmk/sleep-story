@@ -1,7 +1,9 @@
 package com.offlinewellbeing.app
 
+import android.content.Context
 import android.os.Build
 import android.os.ParcelFileDescriptor
+import android.os.PowerManager
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -62,9 +64,11 @@ class DeviceTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             compose.waitUntil(10_000) { !shows("Open Usage access") }
             Thread.sleep(2_000)
-            shell("input keyevent KEYCODE_SLEEP")
-            Thread.sleep(3_000)
-            shell("input keyevent KEYCODE_WAKEUP")
+            keepingCpuAwake {
+                shell("input keyevent KEYCODE_SLEEP")
+                Thread.sleep(3_000)
+                shell("input keyevent KEYCODE_WAKEUP")
+            }
             shell("wm dismiss-keyguard")
             Thread.sleep(3_000)
         }
@@ -77,6 +81,18 @@ class DeviceTest {
         assertEquals("screen events", Build.VERSION.SDK_INT >= Build.VERSION_CODES.P, hasScreenEvents)
         assertEquals("screen time is known", hasScreenEvents, day.summary.screenTime != null)
         ActivityScenario.launch(MainActivity::class.java).use { openEverySection() }
+    }
+
+    /** With the screen off, older systems suspend at once, and this test with them. */
+    private fun keepingCpuAwake(action: () -> Unit) {
+        val lock = (app.getSystemService(Context.POWER_SERVICE) as PowerManager)
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "wellbeing:test")
+        lock.acquire(60_000)
+        try {
+            action()
+        } finally {
+            lock.release()
+        }
     }
 
     private fun shows(text: String) = compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()

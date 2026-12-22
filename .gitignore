@@ -1,0 +1,32 @@
+# Secrets: signing material never belongs in this repository
+*.jks
+*.keystore
+*.p12
+*.cer
+*.mobileprovision
+*.p8
+keystore.properties
+.env
+
+# Android and Gradle
+.gradle/
+.kotlin/
+build/
+local.properties
+captures/
+*.apk
+*.aab
+
+# Xcode and SwiftPM
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+*.xcarchive
+*.ipa
+
+# Editors and systems
+.idea/
+*.iml
+.vscode/
+.DS_Store

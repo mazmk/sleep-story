@@ -2,6 +2,7 @@ import DeviceActivity
 import FamilyControls
 import Foundation
 import ManagedSettings
+import SwiftUI  // Together with DeviceActivity, provides DeviceActivityResults
 import WellbeingCore
 
 struct ReportedApp: Identifiable {

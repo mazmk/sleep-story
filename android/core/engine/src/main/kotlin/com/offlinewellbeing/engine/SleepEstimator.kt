@@ -22,6 +22,7 @@ object SleepEstimator {
     private const val UNUSUAL_TIMING = 0.2
     private const val MIN_HISTORY = 3
     private const val DEFAULT_MIDPOINT = 3 * 60
+    private const val TYPICAL_BEDTIME = 23 * 60
 
     /**
      * The 24 hours, 18:00 to 18:00, whose sleep belongs to [night]. A sleep period belongs to the
@@ -178,8 +179,8 @@ object SleepEstimator {
         // An evening away from the phone followed by one last check looks like an interruption, so
         // extending backwards needs stronger evidence than extending forwards.
         if (gap.interval.duration < (if (backwards) 120 else 90) * MINUTE_MS) return false
-        if (schedule == null) return true
-        val usual = if (backwards) schedule.bed else schedule.wake
+        // Without a known schedule, a quiet evening must still not be joined to the night.
+        val usual = if (backwards) schedule?.bed ?: TYPICAL_BEDTIME else schedule?.wake ?: return true
         val oldEdge = if (backwards) between.interval.end else between.interval.start
         return ClockTime.distance(ClockTime.minuteOfDay(newEdge, zone), usual) <=
             ClockTime.distance(ClockTime.minuteOfDay(oldEdge, zone), usual)

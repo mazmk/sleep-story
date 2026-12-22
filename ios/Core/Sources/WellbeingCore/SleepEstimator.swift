@@ -15,6 +15,7 @@ public enum SleepEstimator {
     private static let unusualTiming = 0.2
     private static let minHistory = 3
     private static let defaultMidpoint = 3 * 60
+    private static let typicalBedtime = 23 * 60
 
     /// The 24 hours, 18:00 to 18:00, whose sleep belongs to `night`. A sleep period belongs to the
     /// night that contains its midpoint, so daytime sleepers are covered and nothing counts twice.
@@ -181,8 +182,8 @@ public enum SleepEstimator {
         // An evening away from the phone followed by one last check looks like an interruption, so
         // extending backwards needs stronger evidence than extending forwards.
         if gap.range.duration < (backwards ? 120 : 90) * minuteMs { return false }
-        guard let schedule else { return true }
-        let usual = backwards ? schedule.bed : schedule.wake
+        // Without a known schedule, a quiet evening must still not be joined to the night.
+        guard let usual = backwards ? schedule?.bed ?? typicalBedtime : schedule?.wake else { return true }
         let oldEdge = backwards ? between.range.end : between.range.start
         return ClockTime.distance(ClockTime.minuteOfDay(newEdge, calendar), usual)
             <= ClockTime.distance(ClockTime.minuteOfDay(oldEdge, calendar), usual)

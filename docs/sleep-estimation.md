@@ -11,6 +11,8 @@ Kotlin and Swift versions are tested against the same cases in `shared/sleep-fix
    edge.
 3. **Interruptions.** Checking the time or a short use at night does not end sleep, if enough quiet
    surrounds it. Limits: 2 minutes for a glance, 10 for real use.
+   Real use joins an earlier quiet period only if that brings bedtime closer to the usual one, or to
+   23:00 until a schedule is known. Otherwise a quiet evening would count as sleep.
 4. **Candidates.** Quiet periods of 3 to 16 hours. Anything longer means the phone was not in use,
    not that someone slept.
 5. **Ranking.** By plausible length and by closeness to the usual schedule, or to typical night hours
@@ -50,5 +52,6 @@ Corrections count double. Low-confidence nights do not count, and are left out o
 ## Known errors
 
 - Reading a book in bed looks like sleep; so does an evening without the phone.
+- In the first nights, an early sleeper who uses the phone during the night may get too late a bedtime.
 - Waking without touching the phone makes the estimate too long.
 - Someone else using the phone, or a second device, is invisible.

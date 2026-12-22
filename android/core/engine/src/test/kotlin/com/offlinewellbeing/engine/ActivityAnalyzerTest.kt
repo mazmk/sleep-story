@@ -112,7 +112,7 @@ class ActivityAnalyzerTest {
             listOf("UNKNOWN", "INACTIVE", "SCREEN_ON", "APP_USE", "SCREEN_ON", "SCREEN_OFF", "SCREEN_ON", "INACTIVE", "SLEEP", "SCREEN_ON", "INACTIVE"),
             segments.map { it.state.name },
         )
-        segments.zipWithNext { x, y -> assertEquals(x.interval.end, y.interval.start) }
+        for ((x, y) in segments.zipWithNext()) assertEquals(x.interval.end, y.interval.start)
         assertEquals(m(600), segments.last().interval.end)
     }
 }

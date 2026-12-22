@@ -18,6 +18,8 @@ object SleepEstimator {
     private const val MAX_BRIDGED_SPAN = 12 * HOUR_MS
     private const val MAX_STRONG_INTERRUPTION = 10 * MINUTE_MS
     private const val MAX_WEAK_INTERRUPTION = 2 * MINUTE_MS
+    private const val SHORT_SLEEP = 5 * HOUR_MS
+    private const val UNUSUAL_TIMING = 0.2
     private const val MIN_HISTORY = 3
     private const val DEFAULT_MIDPOINT = 3 * 60
 
@@ -78,6 +80,10 @@ object SleepEstimator {
                 insufficient(InsufficientReason.TOO_LONG_INACTIVE)
             !best.endKnown && best.span.end == input.now -> insufficient(InsufficientReason.NIGHT_IN_PROGRESS)
             !best.startKnown || !best.endKnown -> insufficient(InsufficientReason.PARTIAL_COVERAGE)
+            // A quiet spell at an odd hour only counts if we know the usual hours held no sleep.
+            best.timing < UNUSUAL_TIMING && coverage.none { it.start <= window.start && it.end >= best.span.end } ->
+                insufficient(InsufficientReason.PARTIAL_COVERAGE)
+
             else -> score(input, best, candidates.getOrNull(1), usage, coverage, schedule)
         }
     }
@@ -237,9 +243,10 @@ object SleepEstimator {
         val evening = Interval(span.start - HOUR_MS, span.start)
         if (usage.any { it.strong && it.interval.overlaps(evening) }) add(FactorCode.EVENING_ACTIVITY, 10)
 
-        if (best.timing < 0.2) {
-            // Contradicting a known schedule is far worse than merely being at an unusual hour.
-            add(FactorCode.UNUSUAL_TIME, if (schedule != null) -25 else -10)
+        if (best.timing < UNUSUAL_TIMING) {
+            // Someone may well sleep by day, but not if their schedule says otherwise, and a few
+            // quiet hours by day are more likely to be work.
+            add(FactorCode.UNUSUAL_TIME, if (schedule != null || best.asleep < SHORT_SLEEP) -25 else -10)
         } else if (schedule != null) {
             add(FactorCode.MATCHES_USUAL_SCHEDULE, roundHalfUp(15 * best.timing))
         } else {

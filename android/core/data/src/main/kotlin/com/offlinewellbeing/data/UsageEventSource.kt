@@ -4,7 +4,6 @@ import android.app.AppOpsManager
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
-import android.os.Build
 import android.os.Process
 import com.offlinewellbeing.engine.ActivityEvent
 import com.offlinewellbeing.engine.EventType
@@ -23,12 +22,7 @@ class UsageEventSource(private val context: Context) : EventSource {
     override fun hasAccess(): Boolean {
         val ops = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
         val op = AppOpsManager.OPSTR_GET_USAGE_STATS
-        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ops.unsafeCheckOpNoThrow(op, Process.myUid(), context.packageName)
-        } else {
-            @Suppress("DEPRECATION")
-            ops.checkOpNoThrow(op, Process.myUid(), context.packageName)
-        }
+        val mode = ops.checkOpNoThrow(op, Process.myUid(), context.packageName)
         if (mode != AppOpsManager.MODE_DEFAULT) return mode == AppOpsManager.MODE_ALLOWED
         // "Default" defers to the ordinary permission, which some manufacturers grant that way.
         return context.checkSelfPermission(android.Manifest.permission.PACKAGE_USAGE_STATS) ==

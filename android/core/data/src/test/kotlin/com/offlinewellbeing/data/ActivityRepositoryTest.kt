@@ -27,7 +27,8 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [23, 28, 36])
+// The oldest version Robolectric can simulate; the emulator tests in CI cover Android 6.
+@Config(sdk = [24, 28, 36])
 class ActivityRepositoryTest {
     private val zone = ZoneId.of("Europe/London")
     private val context: Context = ApplicationProvider.getApplicationContext()

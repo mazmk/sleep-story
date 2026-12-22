@@ -48,7 +48,6 @@
 		3A5397ADE3444F393EEA551F /* ActivityReport.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = ActivityReport.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		58869037C49F702D1ABD048E /* FamilyControls.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FamilyControls.entitlements; sourceTree = "<group>"; };
 		9119020E86063B94ECECA56F /* OfflineWellbeingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OfflineWellbeingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		BAB57BCC113F3F187878FBEA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		CC1F4659043B336C792E47F0 /* OfflineWellbeing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OfflineWellbeing.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -384,6 +383,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.offlinewellbeing.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(APP_PROFILE)";
 				SDKROOT = iphoneos;
 			};
 			name = Debug;
@@ -417,6 +417,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.offlinewellbeing.app.ActivityReport;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(REPORT_PROFILE)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 			};
@@ -438,6 +439,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.offlinewellbeing.app.ActivityReport;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(REPORT_PROFILE)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 			};
@@ -596,6 +598,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.offlinewellbeing.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(APP_PROFILE)";
 				SDKROOT = iphoneos;
 			};
 			name = Release;

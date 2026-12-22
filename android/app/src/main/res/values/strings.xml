@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Offline Wellbeing</string>
+    <string name="section_overview">Overview</string>
+    <string name="section_sleep">Sleep</string>
+    <string name="section_apps">Apps</string>
+    <string name="section_timeline">Timeline</string>
+    <string name="section_insights">Insights</string>
+    <string name="settings">Settings and privacy</string>
+    <string name="back">Back</string>
+</resources>

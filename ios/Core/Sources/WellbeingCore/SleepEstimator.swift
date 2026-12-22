@@ -11,6 +11,8 @@ public enum SleepEstimator {
     private static let maxBridgedSpan = 12 * hourMs
     private static let maxStrongInterruption = 10 * minuteMs
     private static let maxWeakInterruption = 2 * minuteMs
+    private static let shortSleep = 5 * hourMs
+    private static let unusualTiming = 0.2
     private static let minHistory = 3
     private static let defaultMidpoint = 3 * 60
 
@@ -89,6 +91,12 @@ public enum SleepEstimator {
         if unusedTooLong && (best.asleep >= maxSleep || !best.endKnown) { return .insufficient(.tooLongInactive) }
         if !best.endKnown && best.span.end == input.now { return .insufficient(.nightInProgress) }
         if !best.startKnown || !best.endKnown { return .insufficient(.partialCoverage) }
+        // A quiet spell at an odd hour only counts if we know the usual hours held no sleep.
+        if best.timing < unusualTiming,
+            !coverage.contains(where: { $0.start <= window.start && $0.end >= best.span.end })
+        {
+            return .insufficient(.partialCoverage)
+        }
         return score(input, best, candidates.dropFirst().first, usage, coverage, schedule)
     }
 
@@ -234,9 +242,10 @@ public enum SleepEstimator {
         let evening = TimeRange(span.start - hourMs, span.start)
         if usage.contains(where: { $0.strong && $0.range.overlaps(evening) }) { add(.eveningActivity, 10) }
 
-        if best.timing < 0.2 {
-            // Contradicting a known schedule is far worse than merely being at an unusual hour.
-            add(.unusualTime, schedule != nil ? -25 : -10)
+        if best.timing < unusualTiming {
+            // Someone may well sleep by day, but not if their schedule says otherwise, and a few
+            // quiet hours by day are more likely to be work.
+            add(.unusualTime, schedule != nil || best.asleep < shortSleep ? -25 : -10)
         } else if schedule != nil {
             add(.matchesUsualSchedule, roundHalfUp(15 * best.timing))
         } else {

@@ -1,5 +1,6 @@
 package com.offlinewellbeing.data
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.BatteryManager
@@ -7,7 +8,6 @@ import androidx.room.Room
 import androidx.room.withTransaction
 import com.offlinewellbeing.engine.ActivityAnalyzer
 import com.offlinewellbeing.engine.ActivityEvent
-import com.offlinewellbeing.engine.Confidence
 import com.offlinewellbeing.engine.DailySummary
 import com.offlinewellbeing.engine.DeviceActivity
 import com.offlinewellbeing.engine.EventType
@@ -72,7 +72,7 @@ class ActivityRepository internal constructor(
             val lastEnd = coverage.lastOrNull()?.end?.takeIf { it <= now }
             // The overlap catches events the OS wrote late.
             val isRecent = lastEnd != null && now - lastEnd < SAFE_RETENTION
-            val from = if (isRecent) lastEnd!! - HOUR_MS else now - MAX_RETENTION
+            val from = if (isRecent) lastEnd - HOUR_MS else now - MAX_RETENTION
             val events = source.read(from, now) ?: return@withLock false
 
             val start = if (isRecent) lastEnd else events.firstOrNull()?.timestamp
@@ -190,13 +190,11 @@ class ActivityRepository internal constructor(
 
     private suspend fun historyBefore(date: LocalDate): List<HistoryNight> =
         mergeNights(dao.nights(), dao.corrections())
-            .filter { it.date < date && (it.correction != null || it.estimate?.confidence.isReliable()) }
+            .filter { it.date < date && it.toSleepNight() != null }
             .take(HISTORY_NIGHTS)
             .mapNotNull { night ->
                 night.toSleepNight()?.let { HistoryNight(it.bedMinute, it.wakeMinute, if (night.correction != null) 2 else 1) }
             }
-
-    private fun Confidence?.isReliable() = this == Confidence.HIGH || this == Confidence.MEDIUM
 
     private suspend fun rememberLabels(events: List<ActivityEvent>) {
         val found = events.mapNotNullTo(HashSet()) { it.packageName }
@@ -226,6 +224,8 @@ class ActivityRepository internal constructor(
         private const val MAX_BACKFILL_DAYS = 90L
         private const val HISTORY_NIGHTS = 28
 
+        // Holds only the application context, which lives as long as the process anyway.
+        @SuppressLint("StaticFieldLeak")
         @Volatile
         private var instance: ActivityRepository? = null
 

@@ -24,7 +24,9 @@ data class Night(
     val times: Interval? get() = correction ?: estimate?.let { Interval(it.bedtime, it.wakeTime) }
     val duration: Long? get() = correction?.duration ?: estimate?.sleepDuration
 
+    /** For averages and learning. Null for a mere guess, which would distort both. */
     fun toSleepNight(): SleepNight? {
+        if (correction == null && estimate?.confidence == Confidence.LOW) return null
         val times = times ?: return null
         return SleepNight(
             date = date,

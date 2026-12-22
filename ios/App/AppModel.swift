@@ -18,8 +18,9 @@ struct SleepRecord: Identifiable, Hashable {
 
     var duration: Millis? { correction?.duration ?? estimate?.sleepDuration }
 
+    /// For averages and learning. Nil for a mere guess, which would distort both.
     func night(_ calendar: Calendar) -> SleepNight? {
-        guard let times, let duration else { return nil }
+        guard let times, let duration, correction != nil || estimate?.confidence != .low else { return nil }
         return SleepNight(
             date: day,
             bedMinute: ClockTime.minuteOfDay(times.start, calendar),

@@ -30,7 +30,7 @@ struct NightBuilder {
                     night: day, calendar: calendar, now: now.millis, source: .motion, coverage: data.coverage,
                     usage: usage.filter { $0.range.overlaps(range) }, history: history.suffix(historyLength)))
             let record = SleepRecord(day: day, result: result, correction: data.corrections[day])
-            if let night = record.night(calendar), record.correction != nil || record.estimate?.confidence != .low {
+            if let night = record.night(calendar) {
                 let weight = record.correction != nil ? 2 : 1
                 history.append(HistoryNight(bedMinute: night.bedMinute, wakeMinute: night.wakeMinute, weight: weight))
             }

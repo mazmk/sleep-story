@@ -31,7 +31,7 @@ object Timeline {
             }
         }
         val out = ArrayList<TimelineSegment>()
-        cuts.zipWithNext { start, end ->
+        for ((start, end) in cuts.zipWithNext()) {
             val state = when {
                 known.none { it.contains(start) } -> TimelineState.UNKNOWN
                 apps.any { it.contains(start) } -> TimelineState.APP_USE

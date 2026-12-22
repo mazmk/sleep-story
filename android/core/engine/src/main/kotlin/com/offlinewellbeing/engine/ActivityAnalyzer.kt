@@ -72,7 +72,7 @@ object ActivityAnalyzer {
             val t = event.timestamp
             when (event.type) {
                 EventType.APP_FOREGROUND -> event.packageName?.let { app ->
-                    foreground.getOrPut(app) { t }
+                    if (app !in foreground) foreground[app] = t
                     if (screenOnAt != null) unlocked = true
                 }
 

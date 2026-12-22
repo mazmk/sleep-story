@@ -24,6 +24,11 @@ public struct MotionSample: Hashable, Codable, Sendable {
 public struct MotionPeriod: Hashable, Sendable {
     public let range: TimeRange
     public let state: MotionSample.State
+
+    public init(range: TimeRange, state: MotionSample.State) {
+        self.range = range
+        self.state = state
+    }
 }
 
 public enum MotionAnalyzer {

@@ -18,6 +18,8 @@ android {
         versionCode = releaseCode
         versionName = releaseVersion
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // A stuck test then fails and shows where, instead of blocking CI.
+        testInstrumentationRunnerArguments["timeout_msec"] = "120000"
     }
     signingConfigs {
         if (keystore != null) {

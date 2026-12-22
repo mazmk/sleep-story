@@ -107,7 +107,7 @@ jobs:
   android-device:
     name: Android ${{ matrix.api }} emulator
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -139,11 +139,16 @@ jobs:
           disable-animations: true
           working-directory: android
           script: ./gradlew :app:connectedDebugAndroidTest
+      - name: Show failures
+        if: failure()
+        run: find android/app/build/outputs/androidTest-results -name '*.xml' -exec cat {} +
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: device-reports-${{ matrix.api }}
-          path: android/app/build/reports/androidTests
+          path: |
+            android/app/build/reports/androidTests
+            android/app/build/outputs/androidTest-results
 
   ios:
     name: iOS

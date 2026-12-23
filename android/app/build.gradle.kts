@@ -52,6 +52,8 @@ android {
     lint {
         warningsAsErrors = true
         checkDependencies = true
+        // CI runs the full lintRelease, which covers the shorter check built into release builds.
+        checkReleaseBuilds = false
         // Dependencies are updated deliberately, not whenever a new version appears.
         disable += listOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
     }

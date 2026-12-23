@@ -16,11 +16,15 @@ Android's `versionCode` is derived from it: `1.2.3` becomes `1002003`.
 |---|---|---|
 | APK | `-test-key`: installable, for testing | Installable |
 | AAB | `-test-key`: Google Play rejects it | Ready to upload to Google Play |
-| iOS simulator ZIP | Always built. Runs only in the Simulator on a Mac. | Same |
-| IPA | Not built | Signed for the chosen channel |
+| Unsigned IPA | `-ios-unsigned`: must be signed before it installs | Same |
+| Signed IPA | Not built | Signed for the chosen channel |
 
 The test key differs in every build. Installing another build means uninstalling first, which
 **deletes the app's data**. Set up a real key before relying on the app.
+
+The unsigned IPA is for real devices, not the Simulator. Sign it with your own Apple account, for
+example with a sideloading tool. It carries no entitlements, so Screen Time reports work only if it is
+signed with [Family Controls](ios-compatibility.md#entitlement). The rest of the app does not need it.
 
 ## Secrets
 
@@ -54,7 +58,7 @@ distribution profile for each.
 | `IOS_REPORT_PROFILE_BASE64` | Profile for `com.mazmk.sleepstory.ActivityReport` |
 | `IOS_TEAM_ID` | Ten-character team identifier |
 
-The IPA is exported for App Store Connect. To install directly on registered devices instead, use ad
+The signed IPA is exported for App Store Connect. To install directly on registered devices instead, use ad
 hoc profiles and set the Actions *variable* `IOS_EXPORT_METHOD` to `release-testing`.
 
 The signing steps have not been run yet, as no credentials exist.

@@ -17,7 +17,7 @@ for file in "$directory"/*; do
     *test-key.aab) echo "- \`$name\`: signed with a temporary key. Google Play will not accept it." ;;
     *.apk) echo "- \`$name\`: install directly on Android 6 or newer." ;;
     *.aab) echo "- \`$name\`: for uploading to Google Play." ;;
-    *simulator-only.zip) echo "- \`$name\`: runs only in the iOS Simulator on a Mac. It cannot be installed on an iPhone." ;;
+    *unsigned.ipa) echo "- \`$name\`: for iPhone and iPad on iOS 15 or newer. It is not signed, so it does not install as it is: sign it with your own Apple account first. Screen Time reports need the Family Controls entitlement." ;;
     *.ipa) echo "- \`$name\`: signed for the devices or channel its provisioning profile allows." ;;
   esac
 done

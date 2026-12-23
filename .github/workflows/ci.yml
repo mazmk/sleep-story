@@ -183,15 +183,10 @@ jobs:
           xcodebuild analyze -project ios/SleepStory.xcodeproj -scheme SleepStory \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO | xcbeautify --renderer github-actions
 
-      - name: Build for the simulator
+      - name: Build the unsigned IPA
         run: |
           set -o pipefail
-          xcodebuild build -project ios/SleepStory.xcodeproj -scheme SleepStory -configuration Release \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/ios \
-            MARKETING_VERSION="$VERSION_NAME" CURRENT_PROJECT_VERSION="$VERSION_CODE" CODE_SIGNING_ALLOWED=NO | xcbeautify --renderer github-actions
-          mkdir -p build/out
-          ditto -c -k --keepParent build/ios/Build/Products/Release-iphonesimulator/SleepStory.app \
-            "build/out/sleep-story-$VERSION_NAME-ios-simulator-only.zip"
+          scripts/build-unsigned-ipa.sh build/out | xcbeautify --renderer github-actions
 
       - name: Build and sign the IPA
         if: env.HAS_SIGNING == 'true'
@@ -205,7 +200,7 @@ jobs:
         run: scripts/build-signed-ipa.sh build/out
       - name: Say what is missing
         if: env.HAS_SIGNING != 'true' && github.event_name != 'pull_request'
-        run: echo "::warning::No Apple signing credentials are configured, so no IPA was built. See docs/release-process.md."
+        run: echo "::warning::No Apple signing credentials are configured, so only the unsigned IPA was built. See docs/release-process.md."
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

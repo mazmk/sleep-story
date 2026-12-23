@@ -20,9 +20,9 @@ and [Android compatibility](docs/android-compatibility.md) have the details.
 
 ## Download
 
-The [latest release](../../releases/latest) has an APK for Android and a build for the iOS Simulator.
-Its notes say what each file is for. Installing on an iPhone needs an Apple Developer account; see
-[the release process](docs/release-process.md).
+The [latest release](../../releases/latest) has an APK for Android and an unsigned IPA for iPhone and
+iPad. Its notes say what each file is for. The IPA must be signed with your own Apple account before it
+installs; see [the release process](docs/release-process.md#files).
 
 ## Development
 

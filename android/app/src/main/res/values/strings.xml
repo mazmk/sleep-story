@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Offline Wellbeing</string>
+    <string name="app_name">Sleep Story</string>
     <string name="section_overview">Overview</string>
     <string name="section_sleep">Sleep</string>
     <string name="section_apps">Apps</string>

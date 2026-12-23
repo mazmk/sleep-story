@@ -33,8 +33,8 @@ install_profile() { # base64 content; prints the profile name
 app_profile=$(install_profile "$APP_PROFILE_FILE")
 report_profile=$(install_profile "$REPORT_PROFILE_FILE")
 
-archive="$RUNNER_TEMP/OfflineWellbeing.xcarchive"
-xcodebuild archive -project ios/OfflineWellbeing.xcodeproj -scheme OfflineWellbeing \
+archive="$RUNNER_TEMP/SleepStory.xcarchive"
+xcodebuild archive -project ios/SleepStory.xcodeproj -scheme SleepStory \
   -destination 'generic/platform=iOS' -archivePath "$archive" \
   MARKETING_VERSION="$VERSION_NAME" CURRENT_PROJECT_VERSION="$VERSION_CODE" \
   CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY='Apple Distribution' DEVELOPMENT_TEAM="$TEAM_ID" \
@@ -50,11 +50,11 @@ cat > "$options" <<PLIST
   <key>signingStyle</key><string>manual</string>
   <key>teamID</key><string>$TEAM_ID</string>
   <key>provisioningProfiles</key><dict>
-    <key>com.offlinewellbeing.app</key><string>$app_profile</string>
-    <key>com.offlinewellbeing.app.ActivityReport</key><string>$report_profile</string>
+    <key>com.mazmk.sleepstory</key><string>$app_profile</string>
+    <key>com.mazmk.sleepstory.ActivityReport</key><string>$report_profile</string>
   </dict>
 </dict></plist>
 PLIST
 xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/export"
 mkdir -p "$output"
-cp "$RUNNER_TEMP"/export/*.ipa "$output/offline-wellbeing-$VERSION_NAME-ios.ipa"
+cp "$RUNNER_TEMP"/export/*.ipa "$output/sleep-story-$VERSION_NAME-ios.ipa"

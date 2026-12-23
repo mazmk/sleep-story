@@ -14,6 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OfflineWellbeing"
+rootProject.name = "SleepStory"
 
 include(":app", ":core:engine", ":core:data", ":core:ui", ":features")

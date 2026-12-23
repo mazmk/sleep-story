@@ -10,7 +10,7 @@ android.permission.FOREGROUND_SERVICE
 android.permission.PACKAGE_USAGE_STATS
 android.permission.RECEIVE_BOOT_COMPLETED
 android.permission.WAKE_LOCK
-com.offlinewellbeing.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+com.mazmk.sleepstory.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 LIST
 )
 diff <(echo "$expected") <(echo "$actual") || { echo "Permissions changed (expected on the left)"; exit 1; }

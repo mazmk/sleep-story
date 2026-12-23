@@ -50,8 +50,8 @@ distribution profile for each.
 |---|---|
 | `IOS_CERTIFICATE_BASE64` | Apple Distribution certificate with its key (`.p12`), Base64-encoded |
 | `IOS_CERTIFICATE_PASSWORD` | Its password |
-| `IOS_APP_PROFILE_BASE64` | Profile for `com.offlinewellbeing.app` |
-| `IOS_REPORT_PROFILE_BASE64` | Profile for `com.offlinewellbeing.app.ActivityReport` |
+| `IOS_APP_PROFILE_BASE64` | Profile for `com.mazmk.sleepstory` |
+| `IOS_REPORT_PROFILE_BASE64` | Profile for `com.mazmk.sleepstory.ActivityReport` |
 | `IOS_TEAM_ID` | Ten-character team identifier |
 
 The IPA is exported for App Store Connect. To install directly on registered devices instead, use ad

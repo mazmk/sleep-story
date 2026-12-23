@@ -122,7 +122,7 @@ final class ActivityStore {
                 let estimate: SleepEstimate?
                 let correction: TimeRange?
             }
-            let format = "offline-wellbeing-ios"
+            let format = "sleep-story-ios"
             let version = 1
             let timesAre = "milliseconds since 1970-01-01T00:00:00Z"
             let movement: [MotionSample]

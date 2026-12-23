@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.offlinewellbeing.data"
+    namespace = "com.mazmk.sleepstory.data"
     compileSdk = libs.versions.compileSdk.get().toInt()
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()

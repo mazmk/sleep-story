@@ -47,7 +47,7 @@ struct SettingsView: View {
             .navigationTitle("Settings and privacy")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-            .fileExporter(isPresented: $isExporting, document: export, contentType: .json, defaultFilename: "offline-wellbeing") {
+            .fileExporter(isPresented: $isExporting, document: export, contentType: .json, defaultFilename: "sleep-story") {
                 if case .failure = $0 { exportFailed = true }
                 export = nil
             }

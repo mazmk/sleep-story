@@ -39,7 +39,7 @@ fun SettingsScreen(model: WellbeingViewModel, versionName: String, padding: Padd
         item { SectionTitle(stringResource(R.string.your_data)) }
         item {
             MetricRow {
-                FilledTonalButton(onClick = { saver.launch("offline-wellbeing.json") }) { Text(stringResource(R.string.export)) }
+                FilledTonalButton(onClick = { saver.launch("sleep-story.json") }) { Text(stringResource(R.string.export)) }
                 OutlinedButton(onClick = { confirmsDeletion = true }) { Text(stringResource(R.string.delete_all)) }
             }
         }

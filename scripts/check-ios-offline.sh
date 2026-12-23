@@ -7,7 +7,7 @@ if grep -rnE --include='*.swift' 'URLSession|URLRequest|NSURLConnection|WebKit|W
   echo "Networking is not allowed in this app"
   exit 1
 fi
-if grep -n 'XCRemoteSwiftPackageReference' OfflineWellbeing.xcodeproj/project.pbxproj; then
+if grep -n 'XCRemoteSwiftPackageReference' SleepStory.xcodeproj/project.pbxproj; then
   echo "Third-party packages are not allowed in this app"
   exit 1
 fi

@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "CDF860E925F7FA82AA153A08"
-               BuildableName = "OfflineWellbeing.app"
-               BlueprintName = "OfflineWellbeing"
-               ReferencedContainer = "container:OfflineWellbeing.xcodeproj">
+               BuildableName = "SleepStory.app"
+               BlueprintName = "SleepStory"
+               ReferencedContainer = "container:SleepStory.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -29,9 +29,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "D471C0CA90D3CA8A33010EBD"
-               BuildableName = "OfflineWellbeingTests.xctest"
-               BlueprintName = "OfflineWellbeingTests"
-               ReferencedContainer = "container:OfflineWellbeing.xcodeproj">
+               BuildableName = "SleepStoryTests.xctest"
+               BlueprintName = "SleepStoryTests"
+               ReferencedContainer = "container:SleepStory.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -47,9 +47,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "D471C0CA90D3CA8A33010EBD"
-               BuildableName = "OfflineWellbeingTests.xctest"
-               BlueprintName = "OfflineWellbeingTests"
-               ReferencedContainer = "container:OfflineWellbeing.xcodeproj">
+               BuildableName = "SleepStoryTests.xctest"
+               BlueprintName = "SleepStoryTests"
+               ReferencedContainer = "container:SleepStory.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>

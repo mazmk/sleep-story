@@ -2,7 +2,7 @@ import CoreData
 import WellbeingCore
 import XCTest
 
-@testable import OfflineWellbeing
+@testable import SleepStory
 
 final class ActivityStoreTests: XCTestCase {
     private let day = Day(year: 2026, month: 12, day: 22)

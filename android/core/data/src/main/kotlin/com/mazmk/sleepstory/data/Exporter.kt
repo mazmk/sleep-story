@@ -10,7 +10,7 @@ internal class Exporter(private val dao: ActivityDao) {
         JsonWriter(output.bufferedWriter()).use { json ->
             json.setIndent(" ")
             json.beginObject()
-            json.name("format").value("offline-wellbeing-android")
+            json.name("format").value("sleep-story-android")
             json.name("version").value(1)
             json.name("timesAre").value("milliseconds since 1970-01-01T00:00:00Z")
 

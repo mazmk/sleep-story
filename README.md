@@ -1,4 +1,4 @@
-# Offline Wellbeing
+# Sleep Story
 
 Native Android and iOS apps that show how you use your phone and estimate when you slept, without a
 sleep timer. Everything stays on the device: no account, no server, no analytics, and no networking
@@ -38,7 +38,7 @@ Tests on a connected device or emulator. They **delete the data** of the debug a
 cd android && ./gradlew :app:connectedDebugAndroidTest
 ```
 
-**iOS** needs a Mac with Xcode 26. Open `ios/OfflineWellbeing.xcodeproj`, or test only the engine:
+**iOS** needs a Mac with Xcode 26. Open `ios/SleepStory.xcodeproj`, or test only the engine:
 
 ```bash
 swift test --package-path ios/Core

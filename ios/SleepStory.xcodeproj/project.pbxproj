@@ -18,7 +18,7 @@
 			containerPortal = 0FCE6FD87C9659232AA2D462 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = CDF860E925F7FA82AA153A08;
-			remoteInfo = OfflineWellbeing;
+			remoteInfo = SleepStory;
 		};
 		B7C027840D8013D2C3E49EE0 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -47,8 +47,8 @@
 		09DFDCE77D27C1FA08493DA1 /* ActivityReport-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "ActivityReport-Info.plist"; sourceTree = "<group>"; };
 		3A5397ADE3444F393EEA551F /* ActivityReport.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = ActivityReport.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		58869037C49F702D1ABD048E /* FamilyControls.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FamilyControls.entitlements; sourceTree = "<group>"; };
-		9119020E86063B94ECECA56F /* OfflineWellbeingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OfflineWellbeingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		CC1F4659043B336C792E47F0 /* OfflineWellbeing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OfflineWellbeing.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9119020E86063B94ECECA56F /* SleepStoryTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SleepStoryTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC1F4659043B336C792E47F0 /* SleepStory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SleepStory.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -133,9 +133,9 @@
 		00638E54E7B001F5B742FDBF /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				CC1F4659043B336C792E47F0 /* OfflineWellbeing.app */,
+				CC1F4659043B336C792E47F0 /* SleepStory.app */,
 				3A5397ADE3444F393EEA551F /* ActivityReport.appex */,
-				9119020E86063B94ECECA56F /* OfflineWellbeingTests.xctest */,
+				9119020E86063B94ECECA56F /* SleepStoryTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -168,9 +168,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		CDF860E925F7FA82AA153A08 /* OfflineWellbeing */ = {
+		CDF860E925F7FA82AA153A08 /* SleepStory */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 29F65D3A34CD0E44E592557E /* Build configuration list for PBXNativeTarget "OfflineWellbeing" */;
+			buildConfigurationList = 29F65D3A34CD0E44E592557E /* Build configuration list for PBXNativeTarget "SleepStory" */;
 			buildPhases = (
 				FE0424EB6B3CAAF1277A4AFA /* Sources */,
 				70E1D3AC040143D0D1863E9B /* Frameworks */,
@@ -189,17 +189,17 @@
 				8BC35D438E2C6F8E1E92D81A /* Features */,
 				FA6203146AF237CEDD285415 /* Shared */,
 			);
-			name = OfflineWellbeing;
+			name = SleepStory;
 			packageProductDependencies = (
 				F6B2F957CDC2784C9CFE1000 /* WellbeingCore */,
 			);
-			productName = OfflineWellbeing;
-			productReference = CC1F4659043B336C792E47F0 /* OfflineWellbeing.app */;
+			productName = SleepStory;
+			productReference = CC1F4659043B336C792E47F0 /* SleepStory.app */;
 			productType = "com.apple.product-type.application";
 		};
-		D471C0CA90D3CA8A33010EBD /* OfflineWellbeingTests */ = {
+		D471C0CA90D3CA8A33010EBD /* SleepStoryTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8B001DE87961CEA293B4C7E1 /* Build configuration list for PBXNativeTarget "OfflineWellbeingTests" */;
+			buildConfigurationList = 8B001DE87961CEA293B4C7E1 /* Build configuration list for PBXNativeTarget "SleepStoryTests" */;
 			buildPhases = (
 				C36E049BC2E2CE69B558F7C2 /* Sources */,
 				A13260CBF9B8A5DE481D9FEE /* Frameworks */,
@@ -213,12 +213,12 @@
 			fileSystemSynchronizedGroups = (
 				EA84FCC548FC49484B7A2480 /* Tests */,
 			);
-			name = OfflineWellbeingTests;
+			name = SleepStoryTests;
 			packageProductDependencies = (
 				5CCA3C667EC9C931092CA0D2 /* WellbeingCore */,
 			);
-			productName = OfflineWellbeingTests;
-			productReference = 9119020E86063B94ECECA56F /* OfflineWellbeingTests.xctest */;
+			productName = SleepStoryTests;
+			productReference = 9119020E86063B94ECECA56F /* SleepStoryTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		F2CAD67820653580FC5F5A69 /* ActivityReport */ = {
@@ -259,7 +259,7 @@
 					};
 				};
 			};
-			buildConfigurationList = AF965598A151DDF4130DE313 /* Build configuration list for PBXProject "OfflineWellbeing" */;
+			buildConfigurationList = AF965598A151DDF4130DE313 /* Build configuration list for PBXProject "SleepStory" */;
 			compatibilityVersion = "Xcode 16.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -277,9 +277,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				CDF860E925F7FA82AA153A08 /* OfflineWellbeing */,
+				CDF860E925F7FA82AA153A08 /* SleepStory */,
 				F2CAD67820653580FC5F5A69 /* ActivityReport */,
-				D471C0CA90D3CA8A33010EBD /* OfflineWellbeingTests */,
+				D471C0CA90D3CA8A33010EBD /* SleepStoryTests */,
 			);
 		};
 /* End PBXProject section */
@@ -341,8 +341,8 @@
 		};
 		898900F1C538B15B3C2B0F19 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = OfflineWellbeing;
-			target = CDF860E925F7FA82AA153A08 /* OfflineWellbeing */;
+			name = SleepStory;
+			target = CDF860E925F7FA82AA153A08 /* SleepStory */;
 			targetProxy = 85881F5DD556AC22470A0753 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -357,7 +357,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mazmk.sleepstory.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OfflineWellbeing.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OfflineWellbeing";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SleepStory.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SleepStory";
 			};
 			name = Debug;
 		};
@@ -368,7 +368,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/FamilyControls.entitlements;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Offline Wellbeing";
+				INFOPLIST_KEY_CFBundleDisplayName = "Sleep Story";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSMotionUsageDescription = "Quiet periods in your movement history show when you probably slept. The history stays on this iPhone.";
@@ -397,7 +397,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mazmk.sleepstory.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OfflineWellbeing.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OfflineWellbeing";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SleepStory.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SleepStory";
 			};
 			name = Release;
 		};
@@ -583,7 +583,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/FamilyControls.entitlements;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Offline Wellbeing";
+				INFOPLIST_KEY_CFBundleDisplayName = "Sleep Story";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSMotionUsageDescription = "Quiet periods in your movement history show when you probably slept. The history stays on this iPhone.";
@@ -606,7 +606,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		29F65D3A34CD0E44E592557E /* Build configuration list for PBXNativeTarget "OfflineWellbeing" */ = {
+		29F65D3A34CD0E44E592557E /* Build configuration list for PBXNativeTarget "SleepStory" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				CE28B43F1A8493BADB45B4B9 /* Release */,
@@ -615,7 +615,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		8B001DE87961CEA293B4C7E1 /* Build configuration list for PBXNativeTarget "OfflineWellbeingTests" */ = {
+		8B001DE87961CEA293B4C7E1 /* Build configuration list for PBXNativeTarget "SleepStoryTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8F7653E76348AC7F1EA4308C /* Release */,
@@ -633,7 +633,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AF965598A151DDF4130DE313 /* Build configuration list for PBXProject "OfflineWellbeing" */ = {
+		AF965598A151DDF4130DE313 /* Build configuration list for PBXProject "SleepStory" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C37EBB634866EF2FC8DFCC34 /* Debug */,

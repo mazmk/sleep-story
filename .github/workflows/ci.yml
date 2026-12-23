@@ -174,7 +174,8 @@ jobs:
   ios:
     name: iOS
     needs: version
-    runs-on: macos-26
+    # GitHub often has no free Apple silicon machine and then cancels the job. Intel has the same Xcode.
+    runs-on: macos-26-intel
     timeout-minutes: 60
     env:
       VERSION_NAME: ${{ needs.version.outputs.name }}
@@ -185,8 +186,8 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ios/Core/.build
-          key: swiftpm-${{ runner.os }}-${{ hashFiles('ios/Core/**/*.swift') }}
-          restore-keys: swiftpm-${{ runner.os }}-
+          key: swiftpm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ios/Core/**/*.swift') }}
+          restore-keys: swiftpm-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Test the engine
         run: swift test --package-path ios/Core

@@ -9,10 +9,10 @@ val releaseCode = providers.environmentVariable("VERSION_CODE").orElse("1").get(
 val keystore = providers.environmentVariable("ANDROID_KEYSTORE_FILE").orNull
 
 android {
-    namespace = "com.offlinewellbeing.app"
+    namespace = "com.mazmk.sleepstory"
     compileSdk = libs.versions.compileSdk.get().toInt()
     defaultConfig {
-        applicationId = "com.offlinewellbeing.app"
+        applicationId = "com.mazmk.sleepstory"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = releaseCode

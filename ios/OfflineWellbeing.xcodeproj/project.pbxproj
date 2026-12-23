@@ -354,7 +354,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.offlinewellbeing.app.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mazmk.sleepstory.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OfflineWellbeing.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OfflineWellbeing";
@@ -381,7 +381,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.offlinewellbeing.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mazmk.sleepstory;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(APP_PROFILE)";
 				SDKROOT = iphoneos;
@@ -394,7 +394,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.offlinewellbeing.app.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mazmk.sleepstory.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OfflineWellbeing.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OfflineWellbeing";
@@ -415,7 +415,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.offlinewellbeing.app.ActivityReport;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mazmk.sleepstory.ActivityReport;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(REPORT_PROFILE)";
 				SDKROOT = iphoneos;
@@ -437,7 +437,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.offlinewellbeing.app.ActivityReport;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mazmk.sleepstory.ActivityReport;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(REPORT_PROFILE)";
 				SDKROOT = iphoneos;
@@ -596,7 +596,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.offlinewellbeing.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mazmk.sleepstory;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(APP_PROFILE)";
 				SDKROOT = iphoneos;

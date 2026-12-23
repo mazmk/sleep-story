@@ -27,7 +27,7 @@ week**, or nights are lost. iPads and the simulator have no such history.
 ## Entitlement
 
 Usage reports need **Family Controls**. It works in development builds, but Apple must approve it for
-distribution, separately for `com.offlinewellbeing.app` and `com.offlinewellbeing.app.ActivityReport`.
+distribution, separately for `com.mazmk.sleepstory` and `com.mazmk.sleepstory.ActivityReport`.
 Without it the rest of the app still works.
 
 ## Tested

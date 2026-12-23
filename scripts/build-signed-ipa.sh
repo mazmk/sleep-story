@@ -50,8 +50,8 @@ cat > "$options" <<PLIST
   <key>signingStyle</key><string>manual</string>
   <key>teamID</key><string>$TEAM_ID</string>
   <key>provisioningProfiles</key><dict>
-    <key>com.offlinewellbeing.app</key><string>$app_profile</string>
-    <key>com.offlinewellbeing.app.ActivityReport</key><string>$report_profile</string>
+    <key>com.mazmk.sleepstory</key><string>$app_profile</string>
+    <key>com.mazmk.sleepstory.ActivityReport</key><string>$report_profile</string>
   </dict>
 </dict></plist>
 PLIST

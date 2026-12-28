@@ -1,8 +1,14 @@
 package com.mazmk.sleepstory.features
 
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -13,9 +19,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mazmk.sleepstory.data.Night
 import com.mazmk.sleepstory.engine.ClockTime
@@ -26,16 +39,21 @@ import com.mazmk.sleepstory.engine.Interval
 import com.mazmk.sleepstory.engine.MINUTE_MS
 import com.mazmk.sleepstory.engine.Regularity
 import com.mazmk.sleepstory.engine.SleepStatistics
-import com.mazmk.sleepstory.ui.Bar
 import com.mazmk.sleepstory.ui.BarChart
+import com.mazmk.sleepstory.ui.EmptyState
 import com.mazmk.sleepstory.ui.Format
-import com.mazmk.sleepstory.ui.Metric
-import com.mazmk.sleepstory.ui.MetricRow
+import com.mazmk.sleepstory.ui.IconBadge
+import com.mazmk.sleepstory.ui.InlineStat
+import com.mazmk.sleepstory.ui.Panel
 import com.mazmk.sleepstory.ui.ScreenList
 import com.mazmk.sleepstory.ui.SectionTitle
+import com.mazmk.sleepstory.ui.Stat
+import com.mazmk.sleepstory.ui.StatTiles
+import com.mazmk.sleepstory.ui.dataColors
 import com.mazmk.sleepstory.ui.rememberFormat
 import java.time.LocalDate
 import kotlin.math.abs
+import com.mazmk.sleepstory.ui.R as UiR
 
 private enum class Period(val days: Int, val label: Int) {
     DAY(1, R.string.period_day),
@@ -69,10 +87,11 @@ fun InsightsScreen(model: WellbeingViewModel, padding: PaddingValues) {
         item { LoadContent(month, model::refresh) {} }
         val summaries = (month as? Load.Ready)?.value ?: return@ScreenList
         if (period == Period.DAY) {
-            dayInsights(summaries, known, model.today).forEach { item { Text(sentence(it, labels, format)) } }
-            if (summaries.isEmpty() && known.isEmpty()) item { Text(stringResource(R.string.insights_empty)) }
+            val insights = dayInsights(summaries, known, model.today)
+            insights.forEach { item { InsightCard(it, labels, format) } }
+            if (insights.isEmpty()) item { Panel { EmptyState(UiR.drawable.ic_idea, stringResource(R.string.insights_empty)) } }
         } else {
-            report(period, summaries, known, labels, format)
+            report(model, period, summaries, known, labels, format)
         }
     }
 }
@@ -97,6 +116,7 @@ private fun lateUse(night: Night, earlier: List<Night>, days: Map<LocalDate, Dai
 }
 
 private fun LazyListScope.report(
+    model: WellbeingViewModel,
     period: Period,
     all: Map<LocalDate, DailySummary>,
     nights: List<Night>,
@@ -106,61 +126,76 @@ private fun LazyListScope.report(
     val days = all.entries.toList().takeLast(period.days)
     val slept = nights.take(period.days).mapNotNull(Night::toSleepNight)
     if (days.isEmpty() && slept.isEmpty()) {
-        item { Text(stringResource(R.string.insights_empty)) }
+        item { Panel { EmptyState(UiR.drawable.ic_idea, stringResource(R.string.insights_empty)) } }
         return
     }
     if (days.isNotEmpty()) {
         item { SectionTitle(stringResource(R.string.screen_time)) }
         item {
             val average = days.sumOf { it.value.timeOnPhone } / days.size
-            MetricRow {
-                Metric(stringResource(R.string.daily_average), format.duration(average), spoken = format.spokenDuration(average))
-                Metric(stringResource(R.string.days_recorded), days.size.toString())
-            }
-        }
-        item {
-            BarChart(
-                days.map { (date, s) ->
-                    Bar(date.dayOfMonth.toString(), s.timeOnPhone, "${format.day(date)}: ${format.spokenDuration(s.timeOnPhone)}")
-                },
+            StatTiles(
+                listOf(
+                    Stat(
+                        UiR.drawable.ic_phone,
+                        MaterialTheme.dataColors.phone,
+                        stringResource(R.string.daily_average),
+                        format.duration(average),
+                        format.spokenDuration(average),
+                    ),
+                    Stat(UiR.drawable.ic_storage, MaterialTheme.dataColors.system, stringResource(R.string.days_recorded), days.size.toString()),
+                ),
             )
         }
-        item { SectionTitle(stringResource(R.string.most_used)) }
-        days.flatMap { it.value.apps }.groupBy { it.packageName }
+        item { Panel { BarChart(days.map { (date, s) -> dayBar(date, s.timeOnPhone, format) }, MaterialTheme.dataColors.phone) } }
+        val apps = days.flatMap { it.value.apps }.groupBy { it.packageName }
             .map { (app, usage) -> app to usage.sumOf { it.total } }
             .sortedByDescending { it.second }.take(5)
-            .forEach { (app, total) -> item(app) { ValueRow(labels[app] ?: app, format.duration(total)) } }
+        if (apps.isNotEmpty()) {
+            item { SectionTitle(stringResource(R.string.most_used)) }
+            item {
+                ListPanel { apps.forEach { (app, total) -> AppRow(model, app, labels[app] ?: app, total, apps.first().second) } }
+            }
+        }
     }
     SleepStatistics.of(slept)?.let { s ->
         item { SectionTitle(stringResource(R.string.section_sleep)) }
-        item {
-            MetricRow {
-                Metric(
-                    stringResource(R.string.average_sleep),
-                    format.duration(s.averageDuration),
-                    spoken = format.spokenDuration(s.averageDuration),
-                )
-                s.averageBedMinute?.let { Metric(stringResource(R.string.average_bedtime), format.time(it)) }
-                s.averageWakeMinute?.let { Metric(stringResource(R.string.average_wake), format.time(it)) }
-                s.consistency?.let { Metric(stringResource(R.string.consistency), stringResource(R.string.percent, it)) }
-            }
-        }
         val beforeBed = screenUseBeforeBed(all, nights.take(period.days))
+        item {
+            val colors = MaterialTheme.dataColors
+            StatTiles(
+                listOfNotNull(
+                    Stat(
+                        UiR.drawable.ic_longest,
+                        colors.sleep,
+                        stringResource(R.string.average_sleep),
+                        format.duration(s.averageDuration),
+                        format.spokenDuration(s.averageDuration),
+                    ),
+                    s.consistency?.let {
+                        Stat(UiR.drawable.ic_consistency, colors.system, stringResource(R.string.schedule_consistency), stringResource(R.string.percent, it))
+                    },
+                    s.averageBedMinute?.let {
+                        Stat(UiR.drawable.ic_sleep, colors.sleep, stringResource(R.string.average_bedtime), format.time(it))
+                    },
+                    s.averageWakeMinute?.let {
+                        Stat(UiR.drawable.ic_wake, colors.wake, stringResource(R.string.average_wake), format.time(it))
+                    },
+                ),
+            )
+        }
+        item { Panel { BarChart(slept.reversed().map { it.toBar(format) }, MaterialTheme.dataColors.sleep) } }
         if (beforeBed != null) {
             item {
-                Metric(
-                    stringResource(R.string.before_bed),
-                    format.duration(beforeBed),
-                    spoken = format.spokenDuration(beforeBed),
-                )
+                Panel {
+                    InlineStat(
+                        UiR.drawable.ic_phone,
+                        MaterialTheme.dataColors.phone,
+                        stringResource(R.string.before_bed),
+                        format.duration(beforeBed),
+                        spoken = format.spokenDuration(beforeBed),
+                    )
+                }
             }
-        }
-        item {
-            BarChart(
-                slept.reversed().map {
-                    Bar(it.date.dayOfMonth.toString(), it.sleepDuration, "${format.day(it.date)}: ${format.spokenDuration(it.sleepDuration)}")
-                },
-            )
         }
     }
 }
@@ -178,28 +213,56 @@ internal fun screenUseBeforeBed(days: Map<LocalDate, DailySummary>, nights: List
 }
 
 @Composable
-private fun sentence(insight: Insight, labels: Map<String, String>, format: Format): String = when (insight) {
-    is Insight.TimeOnPhone -> stringResource(R.string.insight_time, format.duration(insight.duration))
-    is Insight.TimeComparedToAverage -> stringResource(
+private fun InsightCard(insight: Insight, labels: Map<String, String>, format: Format) {
+    val (icon, color) = insight.look()
+    Panel {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconBadge(icon, color, size = 48.dp)
+            Text(sentence(insight, labels, format), style = MaterialTheme.typography.bodyLarge)
+        }
+    }
+}
+
+@Composable
+private fun Insight.look(): Pair<Int, Color> = with(MaterialTheme.dataColors) {
+    when (this@look) {
+        is Insight.TimeOnPhone -> UiR.drawable.ic_phone to phone
+        is Insight.TimeComparedToAverage -> (if (difference > 0) UiR.drawable.ic_trend_up else UiR.drawable.ic_trend_down) to phone
+        is Insight.TopApp -> UiR.drawable.ic_most_used to phone
+        is Insight.Unlocks -> UiR.drawable.ic_unlock to phone
+        is Insight.LastActivity -> UiR.drawable.ic_clock to system
+        is Insight.LastNight -> UiR.drawable.ic_sleep to sleep
+        is Insight.BedtimeShift -> (if (minutes > 0) UiR.drawable.ic_trend_up else UiR.drawable.ic_trend_down) to sleep
+        is Insight.ScheduleRegularity -> UiR.drawable.ic_consistency to sleep
+        is Insight.UseAfterUsualBedtime -> UiR.drawable.ic_night to wake
+    }
+}
+
+@Composable
+private fun sentence(insight: Insight, labels: Map<String, String>, format: Format): AnnotatedString = when (insight) {
+    is Insight.TimeOnPhone -> emphasized(R.string.insight_time, format.duration(insight.duration))
+    is Insight.TimeComparedToAverage -> emphasized(
         if (insight.difference > 0) R.string.insight_more_than_usual else R.string.insight_less_than_usual,
         format.duration(abs(insight.difference)),
     )
 
-    is Insight.TopApp -> stringResource(
+    is Insight.TopApp -> emphasized(
         R.string.insight_top_app,
         labels[insight.packageName] ?: insight.packageName,
         format.duration(insight.duration),
     )
 
-    is Insight.Unlocks -> pluralStringResource(R.plurals.insight_unlocks, insight.count, insight.count)
-    is Insight.LastActivity -> stringResource(R.string.insight_last_activity, format.time(insight.timestamp))
-    is Insight.LastNight -> stringResource(R.string.insight_last_night, format.duration(insight.duration))
-    is Insight.BedtimeShift -> stringResource(
+    is Insight.Unlocks ->
+        emphasize(pluralStringResource(R.plurals.insight_unlocks, insight.count, insight.count), listOf(insight.count.toString()))
+
+    is Insight.LastActivity -> emphasized(R.string.insight_last_activity, format.time(insight.timestamp))
+    is Insight.LastNight -> emphasized(R.string.insight_last_night, format.duration(insight.duration))
+    is Insight.BedtimeShift -> emphasized(
         if (insight.minutes > 0) R.string.insight_later_bedtime else R.string.insight_earlier_bedtime,
         format.duration(abs(insight.minutes) * MINUTE_MS),
     )
 
-    is Insight.ScheduleRegularity -> stringResource(
+    is Insight.ScheduleRegularity -> emphasized(
         when (insight.regularity) {
             Regularity.REGULAR -> R.string.insight_regular
             Regularity.VARIABLE -> R.string.insight_variable
@@ -207,5 +270,17 @@ private fun sentence(insight: Insight, labels: Map<String, String>, format: Form
         },
     )
 
-    is Insight.UseAfterUsualBedtime -> stringResource(R.string.insight_after_bedtime, format.duration(insight.duration))
+    is Insight.UseAfterUsualBedtime -> emphasized(R.string.insight_after_bedtime, format.duration(insight.duration))
+}
+
+@Composable
+private fun emphasized(@StringRes text: Int, vararg values: String) = emphasize(stringResource(text, *values), values.asList())
+
+/** The sentence with its values in bold, so that they can be picked out at a glance. */
+private fun emphasize(sentence: String, values: List<String>) = buildAnnotatedString {
+    append(sentence)
+    values.forEach { value ->
+        val start = sentence.indexOf(value)
+        if (start >= 0) addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, start + value.length)
+    }
 }

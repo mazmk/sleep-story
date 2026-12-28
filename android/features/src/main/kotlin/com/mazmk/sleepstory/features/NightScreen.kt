@@ -2,12 +2,16 @@ package com.mazmk.sleepstory.features
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -21,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -29,14 +34,20 @@ import com.mazmk.sleepstory.engine.ClockTime
 import com.mazmk.sleepstory.engine.HOUR_MS
 import com.mazmk.sleepstory.engine.Interval
 import com.mazmk.sleepstory.engine.SleepEstimator
-import com.mazmk.sleepstory.ui.Metric
-import com.mazmk.sleepstory.ui.MetricRow
-import com.mazmk.sleepstory.ui.ProminentCard
+import com.mazmk.sleepstory.ui.EmptyState
+import com.mazmk.sleepstory.ui.NightCard
+import com.mazmk.sleepstory.ui.NightColors
+import com.mazmk.sleepstory.ui.Panel
 import com.mazmk.sleepstory.ui.ScreenList
 import com.mazmk.sleepstory.ui.SectionTitle
+import com.mazmk.sleepstory.ui.ShareBar
+import com.mazmk.sleepstory.ui.Stat
+import com.mazmk.sleepstory.ui.StatTiles
+import com.mazmk.sleepstory.ui.dataColors
 import com.mazmk.sleepstory.ui.rememberFormat
 import java.time.LocalDate
 import java.time.ZoneId
+import com.mazmk.sleepstory.ui.R as UiR
 
 @Composable
 fun NightScreen(model: WellbeingViewModel, date: LocalDate, padding: PaddingValues) {
@@ -52,41 +63,64 @@ fun NightScreen(model: WellbeingViewModel, date: LocalDate, padding: PaddingValu
     ScreenList(padding) {
         item {
             LoadContent(nights, model::refresh) {
-                ProminentCard { if (night != null) NightSummary(night) else Text(stringResource(R.string.reason_no_coverage)) }
+                NightCard {
+                    if (night != null) {
+                        NightSummary(night, title = null, withDial = true)
+                    } else {
+                        Icon(painterResource(UiR.drawable.ic_night), contentDescription = null, Modifier.size(56.dp), tint = NightColors.moon)
+                        Text(stringResource(R.string.reason_no_coverage), style = MaterialTheme.typography.titleLarge)
+                    }
+                }
             }
         }
         item {
-            MetricRow {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 FilledTonalButton(onClick = { isEditing = true }) {
-                    Text(stringResource(if (night?.times == null) R.string.enter_night else R.string.correct_times))
+                    ButtonContent(UiR.drawable.ic_edit, stringResource(if (night?.times == null) R.string.enter_night else R.string.correct_times))
                 }
                 if (night?.correction != null) {
-                    OutlinedButton(onClick = { model.removeCorrection(date) }) { Text(stringResource(R.string.use_estimate)) }
+                    OutlinedButton(onClick = { model.removeCorrection(date) }) {
+                        ButtonContent(UiR.drawable.ic_undo, stringResource(R.string.use_estimate))
+                    }
                 }
             }
         }
         night?.estimate?.let { estimate ->
             item { SectionTitle(stringResource(R.string.why_this_estimate)) }
-            estimate.factors.forEach { factor ->
-                item(factor.code) {
-                    ValueRow(stringResource(factor.code.text), if (factor.points > 0) "+${factor.points}" else "${factor.points}")
-                }
-            }
             item {
-                Text(
-                    stringResource(R.string.score_explanation, estimate.score),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                val colors = MaterialTheme.dataColors
+                StatTiles(
+                    listOf(
+                        Stat(
+                            UiR.drawable.ic_longest,
+                            colors.sleep,
+                            stringResource(R.string.longest_quiet),
+                            format.duration(estimate.longestInactivity.duration),
+                            format.spokenDuration(estimate.longestInactivity.duration),
+                        ),
+                        Stat(UiR.drawable.ic_phone, colors.phone, stringResource(R.string.interruptions), estimate.interruptions.size.toString()),
+                    ),
                 )
             }
             item {
-                MetricRow {
-                    Metric(
-                        stringResource(R.string.longest_quiet),
-                        format.duration(estimate.longestInactivity.duration),
-                        spoken = format.spokenDuration(estimate.longestInactivity.duration),
+                Panel(spacing = 10.dp) {
+                    ShareBar(estimate.score / 100f, MaterialTheme.dataColors.sleep)
+                    Text(
+                        stringResource(R.string.score_explanation, estimate.score),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Metric(stringResource(R.string.interruptions), estimate.interruptions.size.toString())
+                }
+            }
+            item {
+                ListPanel {
+                    estimate.factors.forEach { factor ->
+                        ValueRow(
+                            stringResource(factor.code.text),
+                            if (factor.points > 0) "+${factor.points}" else "${factor.points}",
+                            valueColor = with(MaterialTheme.dataColors) { if (factor.points < 0) wake else sleep },
+                        )
+                    }
                 }
             }
         }
@@ -94,8 +128,8 @@ fun NightScreen(model: WellbeingViewModel, date: LocalDate, padding: PaddingValu
         when (val load = activity) {
             is Load.Ready -> {
                 val entries = timelineEntries(load.value, night?.times)
-                if (entries.isEmpty()) item { Text(stringResource(R.string.nothing_recorded)) }
-                entries.forEach { item { TimelineEntryRow(it, labels, zone) } }
+                if (entries.isEmpty()) item { EmptyState(UiR.drawable.ic_timeline, stringResource(R.string.nothing_recorded)) }
+                timelineRows(entries, model, labels, zone)
             }
 
             else -> item { LoadContent(load, model::refresh) {} }

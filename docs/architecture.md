@@ -5,7 +5,7 @@ Two independent native apps share concepts, wording and test data, but no code.
 ```
 android/  core/engine   Pure Kotlin: sessions, timeline, sleep estimate, statistics, insights
           core/data     Usage events, Room database, background sync, export
-          core/ui       Material 3 theme and shared components
+          core/ui       Material 3 theme, night sky, charts and shared components
           features      The five sections and settings
           app           Navigation and packaging
 ios/      Core          Swift package: sleep estimate, statistics, movement analysis
@@ -40,8 +40,15 @@ iOS draws it inside a sandboxed extension, and the app never sees the numbers.
 |---|---|
 | Two engines instead of shared code | Fully native apps. The shared test cases prevent them drifting apart. |
 | Compose on Android | It supports the same oldest version as the rest of AndroidX, so Views would not widen support. |
+| Own colours on Android, not the wallpaper's | Sleep, waking and phone use each have one colour on every screen and chart. |
 | Core Data instead of SwiftData | SwiftData needs iOS 17. |
 | Movement history for sleep on iOS | It is the only suitable signal that an app may read and store. |
 | No Accessibility Service | It exists for assistive tools, not monitoring. |
 | No third-party runtime libraries | Android uses AndroidX and Kotlin libraries only; iOS uses only Apple frameworks. |
 | No database encryption of our own | Both systems encrypt app storage and isolate it from other apps. |
+
+## Third-party assets
+
+The Android app bundles the [Figtree](https://github.com/erikdkennedy/figtree) typeface
+([SIL Open Font License 1.1](https://openfontlicense.org)) and icons from
+[Material Symbols](https://github.com/google/material-design-icons) (Apache License 2.0).

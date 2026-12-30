@@ -17,6 +17,7 @@
     <string name="next_month">Next month</string>
     <string name="last_night">Last night</string>
     <string name="consistency">Consistency, 7 days</string>
+    <string name="schedule_consistency">Consistency</string>
     <string name="percent">%1$d%%</string>
     <string name="after_three_nights">After 3 nights</string>
     <string name="average_sleep">Average sleep</string>
@@ -146,8 +147,8 @@
     <string name="privacy_why_text">To estimate when you slept and to show how you use your phone.</string>
     <string name="privacy_where">Where it is kept</string>
     <string name="privacy_where_text">Only in this app’s private storage on this phone. It is left out of backups. Detailed events are removed after 90 days; sleep history stays until you delete it.</string>
-    <string name="privacy_how">How it is processed</string>
-    <string name="privacy_how_text">By fixed rules on this phone. This app has no internet permission, so Android itself prevents it from sending anything.</string>
+    <string name="privacy_promise">Everything stays on this phone</string>
+    <string name="privacy_how_text">Your data is processed by fixed rules on this phone. This app has no internet permission, so Android itself prevents it from sending anything.</string>
     <string name="privacy_delete">How to delete it</string>
     <string name="privacy_delete_text">Use the button below, or uninstall the app. To stop collection, turn off Usage access in the system settings.</string>
     <string name="your_data">Your data</string>

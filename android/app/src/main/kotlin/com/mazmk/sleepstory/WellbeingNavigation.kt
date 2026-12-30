@@ -4,14 +4,18 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -68,7 +72,7 @@ fun WellbeingNavigation(model: WellbeingViewModel) {
                         }
                     },
                     icon = { Icon(painterResource(section.icon), contentDescription = null) },
-                    label = { Text(stringResource(section.label)) },
+                    label = { SectionLabel(stringResource(section.label)) },
                 )
             }
         },
@@ -105,6 +109,16 @@ fun WellbeingNavigation(model: WellbeingViewModel) {
     }
 }
 
+/** Five labels share the width of a phone, so very large text would break them in the middle of a word. */
+@Composable
+private fun SectionLabel(text: String) {
+    val style = LocalTextStyle.current
+    val scale = (MAX_LABEL_SCALE / LocalDensity.current.fontScale).coerceAtMost(1f)
+    Text(text, style = style.copy(fontSize = style.fontSize * scale), maxLines = 1, softWrap = false)
+}
+
+private const val MAX_LABEL_SCALE = 1.15f
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun Page(
@@ -116,7 +130,11 @@ private fun Page(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(title) },
+                title = {
+                    // A section's name can be large; dates and app names need the room.
+                    val style = with(MaterialTheme.typography) { if (onBack == null) headlineMedium else titleLarge }
+                    Text(title, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                },
                 navigationIcon = {
                     if (onBack != null) {
                         IconButton(onClick = onBack) { Icon(painterResource(UiR.drawable.ic_back), stringResource(R.string.back)) }

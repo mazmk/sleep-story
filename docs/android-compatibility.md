@@ -10,7 +10,6 @@ AndroidX libraries require Android 6.
 | Screen on/off, screen time | Not available | Yes | Yes |
 | Unlocks | Not available | Yes | Yes |
 | Restarts | Startup only | Startup only | Yes |
-| Colours from the wallpaper | No | No | Android 12+ |
 
 Where a signal does not exist, the app says so rather than showing zero, and the estimate loses the
 points that signal would have given.

@@ -20,6 +20,7 @@ import java.util.Locale
 /** Formats values the way the user's language and 12/24-hour setting ask for. */
 class Format(private val context: Context, val locale: Locale) {
     private val timePattern = pattern(if (DateFormat.is24HourFormat(context)) "Hm" else "hma")
+    private val hourPattern = pattern(if (DateFormat.is24HourFormat(context)) "H" else "ha")
     private val dayPattern = pattern("EEEEdMMMM")
     private val shortDayPattern = pattern("dMMM")
     private val monthPattern = pattern("LLLLyyyy")
@@ -31,6 +32,9 @@ class Format(private val context: Context, val locale: Locale) {
         Instant.ofEpochMilli(epochMs).atZone(zone).format(timePattern)
 
     fun time(minuteOfDay: Int): String = LocalTime.of(minuteOfDay / 60, minuteOfDay % 60).format(timePattern)
+
+    /** For an axis, where minutes would only take up space. */
+    fun hour(hour: Int): String = LocalTime.of(hour, 0).format(hourPattern)
 
     fun day(date: LocalDate): String = date.format(dayPattern)
 
